@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>市场状态判断系统 · 每日页</title>
+<link rel="stylesheet" href="assets/ui.css?v=85030b24">
+<link rel="stylesheet" href="assets/mobile.css?v=3631dd02">
+<link rel="stylesheet" href="assets/topbar.css?v=7ba4346d">
+<link rel="stylesheet" href="assets/trend.css?v=de389128">
+<link rel="stylesheet" href="assets/theme.css?v=2f8ce5b8">
+</head>
+<body class="trend">
+
+<header class="sitebar">
+  <div class="hdr">
+    <h1>市场状态判断系统<span id="hdrDate" class="hdr-date"></span><span id="hdrVer" class="hdr-ver"></span></h1>
+    <nav>
+      <a href="index.html" class="on">每日页</a>
+      <a href="trend.html">走势</a>
+      <a href="champion.html">冠军策略</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>趋势研判 <span class="tdate" id="tDate"></span></h1>
+
+  <!-- ① 今日定性：一句话说清什么涨、什么跌 -->
+  <div class="verdict" id="tVerdict">—</div>
+
+  <!-- ② 指数：只今日 -->
+  <h2>指数</h2>
+  <div class="twrap">
+    <table class="tt" id="tIdx">
+      <thead><tr><th class="l">指数</th><th class="num">今日</th><th class="num">成交额占比</th></tr></thead>
+      <tbody id="tIdxRows"></tbody>
+    </table>
+  </div>
+
+  <!-- ③ 板块归因：涨的是哪类、跌的是哪类（解释上面那条分化） -->
+  <h2>板块归因</h2>
+  <div class="attr">
+    <div class="arow"><span class="ak up">涨</span><div class="ab" id="tUpB"></div></div>
+    <div class="arow"><span class="ak down">跌</span><div class="ab" id="tDnB"></div></div>
+  </div>
+
+  <!-- ④ 影响因素：宏观级、当天、最多 2 条 -->
+  <h2>影响因素</h2>
+  <div class="evwrap" id="tEvent"></div>
+
+
+</div>
+
+<script src="data/trend.js?v=34504184"></script>
+<script src="assets/comp-trend.js?v=fdfdd225"></script>
+<script src="data/version.js?v=38f5d1d8"></script>
+<script src="assets/navbar.js?v=3c4b60ed"></script>
+</body>
+</html>
