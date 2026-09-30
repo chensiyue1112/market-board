@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="assets/theme.css?v=e17795c8">
+<title>市场状态判断系统 · 走势</title>
+</head>
+<body class="daily">
+
+<header class="sitebar">
+  <div class="hdr">
+    <h1>市场状态判断系统<span id="hdrDate" class="hdr-date"></span><span id="hdrVer" class="hdr-ver"></span></h1>
+    <nav>
+      <a href="index.html">每日页</a>
+      <a href="trend.html" class="on">走势</a>
+      <a href="champion.html">冠军策略</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  
+
+  <!-- 1 今日速览（大盘速览组件） -->
+  <div class="card">
+    <h2>指数与量能 <span class="ph" id="ovDate"></span></h2>
+    <!-- 旧数据不许伪装成今天：最新交易日没取到时，这里明写"下面是哪天的数" -->
+    <div class="warnbox" id="ovStale" style="display:none"></div>
+    <div class="ov" id="ov">
+      <div class="blk"><span class="nm" id="i0-nm"></span><span class="big" id="i0-chg"></span><span class="sub" id="i0-pt"></span></div>
+      <div class="blk"><span class="nm" id="i1-nm"></span><span class="big" id="i1-chg"></span><span class="sub" id="i1-pt"></span></div>
+      <div class="blk volblk"><span class="nm">两市成交</span><span class="big" id="tv"></span><span class="sub" id="tv-chg"></span><span class="vlab" id="tv-lab"></span></div>
+    </div>
+    <!-- ★★★ 2026-10-12（用户：「**每日页的上证指数和深证指数的图换一种显示，用一幅图，
+         上面是一排按钮，分别是上证，深证，科创50，创业板**」）——
+      原来那两条微型走势（`#i0-spark` / `#i1-spark`）撤掉，换成**一张可切换指数的图**。
+      ⚠ 按钮**不写死在这里** —— 由 `preview.js` 的 `idx_pick` 生成；
+        写死的按钮表和导出侧必然漂移（本项目栽过"同一件事两处实现"）。 -->
+    <div class="volhd">指数走势
+      <span class="seg" id="idxSeg"></span>
+      <!-- ★ 2026-10-20（用户：「每日页的四个指数在对应区间标注最大回撤」）——
+           当前指数 × 当前区间内的最大回撤，文字写在按钮行右边（`draw()` 里更新）。
+           ⚠ 内容由 JS 写，这里**留空**；不要写死数字，否则换指数/换档位就漂移。 -->
+      <span id="idxDD"></span>
+    </div>
+    <div id="idxChart"></div>
+    <div class="warnbox" id="ovWarn"></div>
+    <div class="volhd">量能 · 近 N 个交易日
+      <span class="seg" id="volSeg">
+        <button id="vg-30" data-vol="30" data-n="30" class="on">30日</button><button id="vg-60" data-vol="60" data-n="60">60日</button><button id="vg-180" data-vol="180" data-n="180">180日</button><button id="vg-360" data-vol="360" data-n="360">360日</button><button id="vg-720" data-vol="720" data-n="720">720日</button>
+      </span>
+      <span class="tgl" id="volMaTgl">显示20日均量</span>
+    </div>
+    <div id="volChart"></div>
+    <!-- 当前尺度里"今天在什么位置"（2026-09-15 用户要求：标出最高/最低量能 + 今天处在什么位置） -->
+    <div class="volpos" id="volPos"></div>
+    <div class="srcnote" id="srcNote"></div>
+    <div class="chk" id="ovChk"></div>
+  </div>
+
+  <!-- 2 情绪区（涨停强度/家数/连板/微盘）已于 2026-12-09 从长线版移除：
+       短线涨停数据不再进入本网站。 -->
+
+
+</div>
+
+<!-- 提醒小窗口 `#alModal` 随「今日提醒」卡一并删除（2026-09-17）。外围宏观页有它自己的一份。 -->
+
+<script src="assets/echarts.min.js?v=b91b9de4"></script>
+<script src="assets/chart-guide.js?v=e656e5e0"></script>
+<script src="data/preview.js?v=900042c3"></script>
+<!-- 情绪区（涨停）脚本 2026-12-09 移除；本页只保留指数走势 + 量能。 -->
+<script src="assets/comp-overview.js?v=3dabbeb1"></script>
+<script src="data/version.js?v=982a8bb2"></script>
+<script src="assets/navbar.js?v=3c4b60ed"></script>
+</body>
+</html>

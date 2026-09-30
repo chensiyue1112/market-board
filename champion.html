@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="assets/theme.css?v=e17795c8">
+<title>冠军策略 · 每日买入点</title>
+</head>
+<body class="champion">
+<header class="sitebar">
+  <div class="hdr">
+    <h1>市场状态判断系统<span id="hdrDate" class="hdr-date"></span><span id="hdrVer" class="hdr-ver"></span></h1>
+    <nav>
+      <a href="index.html">每日页</a>
+      <a href="trend.html">走势</a>
+      <a href="champion.html" class="on">冠军策略</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 class="page">冠军策略 · 每日买入点 <span class="tdate" id="chDate"></span></h1>
+  <div class="sub" id="chMeta">—</div>
+  <div class="warn" id="chWarn"></div>
+
+  <div class="cards">
+    <div class="card"><div class="k">冠军</div><div class="v blue" id="chName">—</div></div>
+    <div class="card"><div class="k">年化（1.5× 回测）</div><div class="v gold" id="chCagr">—</div></div>
+    <div class="card"><div class="k">夏普</div><div class="v" id="chSharpe">—</div></div>
+    <div class="card"><div class="k">最大回撤</div><div class="v" id="chDd">—</div></div>
+  </div>
+  <div class="card" id="chTargetCard"><div class="k">今日目标仓位（四条腿相加，其余现金）</div><div class="v" id="chTarget">—</div></div>
+  <div class="sub" id="chBuy">—</div>
+
+  <h2 id="chLegsH">四条腿</h2>
+  <div class="twrap" id="chLegsWrap">
+    <table class="legs">
+      <thead><tr><th>腿 / 规则</th><th>标的</th><th>最新信号</th><th class="num">当前持仓</th><th class="num">权重</th><th class="num">目标</th><th>买入点 / 动作</th></tr></thead>
+      <tbody id="chRows"></tbody>
+    </table>
+  </div>
+
+  <h2 id="chDailyH">每日记录</h2>
+  <div class="twrap" id="chDailyWrap">
+    <table class="daily">
+      <thead><tr><th>日期</th><th>① 趋势</th><th>② 恐慌</th><th>③ 日历</th><th>④ 黄金</th><th class="num">合计目标</th></tr></thead>
+      <tbody id="chHist"></tbody>
+    </table>
+  </div>
+
+</div>
+<script src="data/champion.js?v=5141cc5c"></script>
+<script src="assets/comp-champion.js?v=f780757f"></script>
+<script src="data/version.js?v=982a8bb2"></script>
+<script src="assets/navbar.js?v=3c4b60ed"></script>
+</body>
+</html>

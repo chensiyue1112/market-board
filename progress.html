@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="assets/theme.css?v=e17795c8">
+<title>数据源进度</title>
+</head>
+<body class="progress">
+<header class="sitebar">
+  <div class="hdr">
+    <h1>市场状态判断系统<span id="hdrDate" class="hdr-date"></span><span id="hdrVer" class="hdr-ver"></span></h1>
+    <nav>
+      <a href="index.html">每日页</a>
+      <a href="trend.html">走势</a>
+      <a href="champion.html">冠军策略</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <h1>数据源进度</h1>
+  <div class="sub" id="meta">…</div>
+
+  <div class="top">
+    <div class="big" id="ratio">0<span>/ 0</span></div>
+    <div class="sub" id="pct">0%</div>
+  </div>
+  <div class="bar"><i id="allbar"></i></div>
+
+  <div class="cur" id="curbox" style="display:none">
+    <div class="lbl" id="curlabel">当前</div>
+    <div class="num" id="curnum">0 <small>/ 0</small></div>
+    <div class="bar"><i id="curbar"></i></div>
+    <div class="det" id="curdet"></div>
+  </div>
+
+  <div class="card table-card">
+  <table>
+    <thead><tr><th>#</th><th>源 / 步骤</th><th>状态</th><th>明细</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="4" class="empty">等待数据…</td></tr></tbody>
+  </table>
+  </div>
+</div>
+
+<script>
+(function () {
+  var ST = { pending: '等待', running: '进行中', done: '完成', fail: '失败', skip: '跳过' };
+
+  function get(url) {
+    return fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  function renderMain(d, item) {
+    if (!d || !d.steps) {
+      document.getElementById('meta').textContent = '还没有进度数据（跑一次 run_daily 就会写）';
+      return;
+    }
+    var steps = d.steps, total = d.total || steps.length;
+    var done = steps.filter(function (s) {
+      return s.state === 'done' || s.state === 'skip';
+    }).length;
+    var run = steps.filter(function (s) { return s.state === 'running'; }).length;
+    var fail = steps.filter(function (s) { return s.state === 'fail'; }).length;
+
+    document.getElementById('meta').textContent =
+      '开始 ' + (d.started || '—') + ' ｜ 更新 ' + (d.updated || '—') +
+      (d.finished ? ' ｜ 结束 ' + d.finished : '') +
+      ' ｜ 失败 ' + fail;
+    document.getElementById('ratio').innerHTML = done + '<span>/ ' + total + '</span>';
+    var pct = total ? Math.round(done * 100 / total) : 0;
+    document.getElementById('pct').textContent = pct + '%' + (run ? '（' + run + ' 个进行中）' : '');
+    document.getElementById('allbar').style.width = pct + '%';
+
+    // 当前源的内部进度（取数脚本写的）
+    var box = document.getElementById('curbox');
+    if (item && item.label && (item.total || 0) > 0) {
+      box.style.display = 'block';
+      document.getElementById('curlabel').textContent = item.label;
+      document.getElementById('curnum').innerHTML =
+        (item.done || 0) + ' <small>/ ' + item.total + '</small>';
+      document.getElementById('curbar').style.width = (item.pct || 0) + '%';
+      document.getElementById('curdet').textContent =
+        (item.detail || '') + ' ｜ ' + (item.pct || 0) + '%';
+    } else {
+      box.style.display = 'none';
+    }
+
+    var html = '';
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i], k = s.state || 'pending';
+      html += '<tr class="' + k + '">' +
+        '<td class="i">' + (s.i || i + 1) + '</td>' +
+        '<td>' + esc(s.what || s.id || '') + '</td>' +
+        '<td class="st"><span class="dot"></span>' + (ST[k] || k) + '</td>' +
+        '<td class="det">' + esc(s.detail || '') + '</td></tr>';
+    }
+    document.getElementById('rows').innerHTML = html;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function tick() {
+    Promise.all([get('data/progress.json'), get('data/progress_item.json')])
+      .then(function (r) { renderMain(r[0], r[1]); });
+  }
+  tick();
+  setInterval(tick, 2000);      // 2 秒一刷，够用
+})();
+</script>
+<script src="data/version.js?v=982a8bb2"></script>
+<script src="assets/navbar.js?v=3c4b60ed"></script>
+</body>
+</html>

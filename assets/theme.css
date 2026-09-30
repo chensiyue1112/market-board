@@ -1,0 +1,668 @@
+/* theme.css — market-board 全站样式（2026-12-10，按《market-board UI 设计规范》重写）
+   ════════════════════════════════════════════════════════════════════════════
+   全站只有这一份样式表：四个页面都只引它。
+   规则：
+     · 浅灰底 + 白卡 + 单一赭金强调色；无阴影、无渐变、无图标、无装饰。
+     · 正文系统无衬线；数字等宽 + tabular-nums；红涨绿跌。
+     · 版心 1024px，单列居中；断点只有一个：680px。
+     · 强调色只用于：主按钮、主折线、分析标题、选中态。
+     · 不使用 !important 覆盖历史规则（历史的 ui/mobile/topbar/trend/champion.css 已删除）。
+       唯一的例外是走势页 `.ov` 的隐藏，原因见该条注释。
+   ════════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --bg:#eceef1;
+  --surface:#ffffff;
+  --surface-alt:#f4f5f7;
+  --text:#16191d;
+  --dim:#5f6b7a;
+  --border:#d8dde3;
+  --accent:#b97a1e;
+  --on-accent:#ffffff;
+  --up:#d92d20;
+  --down:#1e8e5a;
+  --warn:#b97a1e;
+  --radius:10px;
+  --chart-pnl:#4f8ff0;
+  --chart-bar:#d8dde3;
+  --chart-bar-last:#5f6b7a;
+  --pie-1:#e8a33d; --pie-2:#f0564f; --pie-3:#4f8ff0; --pie-4:#34b37a;
+  --pie-5:#9a6ff0; --pie-6:#f07fb0; --pie-7:#4fc3c7; --pie-8:#8d9aab;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c0f14;
+    --surface:#151a21;
+    --surface-alt:#1b212b;
+    --text:#e8ecf1;
+    --dim:#9aa4b2;
+    --border:#262e3a;
+    --accent:#e8a33d;
+    --on-accent:#1a1206;
+    --up:#f0564f;
+    --down:#34b37a;
+    --warn:#e8a33d;
+    --chart-bar:#39424f;
+    --chart-bar-last:#9aa4b2;
+  }
+}
+
+/* ── 基础 ───────────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light dark;scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(185,122,30,.16);color:var(--text)}
+a{color:inherit;text-decoration:none}
+img,svg,canvas{max-width:100%}
+
+/* 数字：等宽 + tabular-nums */
+.num,
+.hdr-date,.hdr-ver,
+.tdate,.sub .num,
+table,.tt,.twrap table,
+td.num,th.num,
+.card .v,.stat-v,
+.bchip i,.evt,.evs,
+.champion .card .v,
+#idxDD,.volpos b,.progress .big,
+.ratio,.pct{font-variant-numeric:tabular-nums}
+.num,
+.hdr-date,.hdr-ver,
+.tdate,
+td.num,th.num,
+.card .v,
+.bchip i,
+#idxDD,.volpos b,
+.progress .big,
+.ratio{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+
+/* ── 顶栏 ───────────────────────────────────────────────────────────────── */
+.sitebar{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:60;
+}
+.hdr{
+  max-width:1024px;
+  height:56px;
+  margin:0 auto;
+  padding:0 16px;
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+.hdr h1{
+  margin:0;
+  font-size:15px;
+  line-height:20px;
+  font-weight:500;
+  color:var(--text);
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  white-space:nowrap;
+}
+.hdr-date,.hdr-ver{
+  font-size:12px;
+  font-weight:400;
+  color:var(--dim);
+  white-space:nowrap;
+}
+.hdr-date:empty,.hdr-ver:empty{display:none}
+.hdr nav{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:2px;
+}
+.hdr nav a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:32px;
+  padding:6px 10px;
+  border-radius:var(--radius);
+  font-size:14px;
+  line-height:20px;
+  font-weight:400;
+  color:var(--dim);
+  white-space:nowrap;
+}
+.hdr nav a:hover{background:var(--surface-alt);color:var(--text)}
+.hdr nav a.on{background:var(--surface-alt);color:var(--text);font-weight:500}
+
+/* ── 版心 ───────────────────────────────────────────────────────────────── */
+.wrap{
+  max-width:1024px;
+  margin:0 auto;
+  padding:20px 16px 48px;
+}
+.wrap > h1,h1.page{
+  margin:0 0 4px;
+  font-size:20px;
+  line-height:28px;
+  font-weight:500;
+  color:var(--text);
+}
+.tdate{
+  margin-left:8px;
+  font-size:14px;
+  line-height:20px;
+  font-weight:400;
+  color:var(--dim);
+  white-space:nowrap;
+}
+.sub{
+  margin:0 0 8px;
+  font-size:14px;
+  line-height:20px;
+  font-weight:400;
+  color:var(--dim);
+}
+h2{
+  margin:24px 0 8px;
+  font-size:14px;
+  line-height:20px;
+  font-weight:500;
+  color:var(--text);
+}
+
+/* ── 卡片 ───────────────────────────────────────────────────────────────── */
+.card,.twrap,.attr,.evwrap,.verdict,.cur,.table-card,.empty-card{
+  background:var(--surface);
+  border:0;
+  border-radius:var(--radius);
+  box-shadow:none;
+}
+.card{padding:16px;margin:0 0 8px}
+.card > h2,.card h2{margin:0 0 8px}
+.card .ph{font-size:12px;font-weight:400;color:var(--dim)}
+.card .k{font-size:12px;line-height:16px;font-weight:400;color:var(--dim)}
+.card .v{font-size:18px;line-height:24px;font-weight:500;color:var(--text);margin-top:2px}
+
+/* ── 表格 ───────────────────────────────────────────────────────────────── */
+.twrap{padding:0;margin:0 0 8px;overflow-x:auto;border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:20px}
+th,td{
+  padding:8px 10px;
+  border:0;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  vertical-align:middle;
+  color:var(--text);
+}
+th{font-size:12px;font-weight:400;color:var(--dim);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+td.l,th.l{text-align:left}
+.twrap table.legs{min-width:0;table-layout:fixed}
+.twrap table.legs th:nth-child(1){width:19%}
+.twrap table.legs th:nth-child(2){width:27%}
+.twrap table.legs th:nth-child(3){width:16%}
+.twrap table.legs th:nth-child(4){width:10%}
+.twrap table.legs th:nth-child(5){width:8%}
+.twrap table.legs th:nth-child(6){width:8%}
+.twrap table.legs th:nth-child(7){width:12%}
+.twrap table.daily{min-width:0;table-layout:fixed}
+.twrap table.daily th:nth-child(1){width:18%}
+.twrap table.daily th:nth-child(n+2){width:16.4%}
+
+/* ── 控件 ───────────────────────────────────────────────────────────────── */
+button{
+  min-height:36px;
+  padding:8px 12px;
+  border:0;
+  border-radius:var(--radius);
+  background:var(--surface-alt);
+  color:var(--text);
+  font-family:inherit;
+  font-size:14px;
+  font-weight:500;
+  line-height:20px;
+  cursor:pointer;
+}
+button:disabled{color:var(--dim);opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:1px solid var(--accent);
+  outline-offset:2px;
+}
+.seg{
+  display:inline-flex;
+  align-items:stretch;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--surface);
+  overflow:hidden;
+}
+.seg button{
+  min-height:36px;
+  padding:6px 10px;
+  border-radius:0;
+  background:transparent;
+  color:var(--dim);
+  font-size:12px;
+  font-weight:400;
+}
+.seg button + button{border-left:1px solid var(--border)}
+.seg button.on{background:var(--surface-alt);color:var(--text);font-weight:500}
+.tgl{
+  display:inline-flex;
+  align-items:center;
+  white-space:nowrap;
+  min-height:36px;
+  padding:6px 12px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--surface);
+  color:var(--dim);
+  font-size:12px;
+  font-weight:400;
+}
+.tgl.on{background:var(--surface-alt);color:var(--text)}
+input,select,textarea{
+  min-height:36px;
+  padding:6px 10px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--surface-alt);
+  color:var(--text);
+  font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:14px;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
+
+/* ── 徽章 / 警告 / 空态 ─────────────────────────────────────────────────── */
+.badge,.tag,.chip{
+  display:inline-flex;
+  align-items:center;
+  min-height:20px;
+  padding:1px 8px;
+  border-radius:6px;
+  background:var(--surface-alt);
+  color:var(--dim);
+  font-size:12px;
+  font-weight:400;
+  white-space:nowrap;
+}
+.badge.buy{color:var(--accent)}
+.badge.hold,.badge.empty{color:var(--dim)}
+.warnbox,.warn{
+  background:var(--surface-alt);
+  color:var(--accent);
+  border-radius:var(--radius);
+  padding:8px 12px;
+  font-size:12px;
+  line-height:20px;
+}
+.warn:empty,.warnbox:empty{display:none}
+.empty{
+  padding:24px 16px;
+  background:var(--surface);
+  border-radius:var(--radius);
+  color:var(--dim);
+  font-size:14px;
+  text-align:center;
+}
+
+/* 涨跌 */
+.up{color:var(--up)}
+.down{color:var(--down)}
+.dim{color:var(--dim)}
+.flat{color:var(--dim)}
+
+/* ══ 每日页 ═══════════════════════════════════════════════════════════════ */
+.verdict{padding:16px;margin:0 0 8px}
+.verdict .vline.main{
+  font-size:16px;
+  line-height:24px;
+  font-weight:500;
+  color:var(--text);
+  margin:0 0 4px;
+}
+.verdict .vline.sub{
+  font-size:14px;
+  line-height:20px;
+  font-weight:400;
+  color:var(--dim);
+}
+.verdict .vline.sub b{color:var(--text);font-weight:500}
+.verdict .up{color:var(--up)}
+.verdict .down{color:var(--down)}
+
+.tt{width:100%}
+.tt th:nth-child(1){width:42%}
+.tt th:nth-child(2){width:33%}
+.tt th:nth-child(3){width:25%}
+.tt td.l{font-size:13px;font-weight:500}
+.tt .grp{
+  margin-left:6px;
+  font-size:12px;
+  line-height:16px;
+  font-weight:400;
+  color:var(--dim);
+}
+.tt td b{font-weight:500}
+.tt td.up b{color:var(--up)}
+.tt td.down b{color:var(--down)}
+.tt .num.dim{color:var(--dim)}
+.tt .empty{background:none;padding:16px;border-radius:0;text-align:center}
+
+.attr{padding:0;margin:0 0 8px;overflow:hidden}
+.arow{
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr);
+  gap:12px;
+  align-items:start;
+  padding:12px 16px;
+  border-bottom:1px solid var(--border);
+}
+.arow:last-child{border-bottom:0}
+.ak{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:24px;
+  border-radius:6px;
+  background:var(--surface-alt);
+  color:var(--dim);
+  font-size:12px;
+  line-height:16px;
+  font-weight:500;
+}
+.ak.up{color:var(--up)}
+.ak.down{color:var(--down)}
+.ab{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;min-width:0}
+.bchip{
+  display:inline-flex;
+  align-items:baseline;
+  gap:6px;
+  font-size:14px;
+  line-height:20px;
+  color:var(--text);
+}
+.bchip i{
+  font-style:normal;
+  font-size:12px;
+  line-height:16px;
+  color:var(--dim);
+}
+.bchip.up i{color:var(--up)}
+.bchip.down i{color:var(--down)}
+
+.evwrap{padding:0;margin:0}
+.ev{padding:12px 16px;border-bottom:1px solid var(--border)}
+.ev:last-child{border-bottom:0}
+.evh{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:8px;
+  font-size:14px;
+  line-height:20px;
+  color:var(--text);
+}
+.evk{font-size:12px;line-height:16px;color:var(--dim)}
+.evf{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:8px;
+  margin-top:4px;
+  font-size:12px;
+  line-height:16px;
+  color:var(--dim);
+}
+.evt,.evs{font-size:12px;color:var(--dim)}
+.evtag{
+  display:inline-flex;
+  align-items:center;
+  min-height:20px;
+  padding:1px 8px;
+  border-radius:6px;
+  background:var(--surface-alt);
+  color:var(--dim);
+  font-size:12px;
+}
+.evnone{padding:16px;font-size:14px;color:var(--dim)}
+
+/* ══ 走势页 ═══════════════════════════════════════════════════════════════ */
+#ovStale{display:none;margin:0 0 8px}
+/* KPI 三块内容已移到每日页，但 comp-overview.js 仍在写这些 id。
+   删元素会抛错，所以保留并隐藏。历史样式里有一条 `.ov{display:block}`，
+   用一个 !important 保证隐藏不会被反超（规范第 7 节明确要求保留这一条）。 */
+.ov{display:none !important}
+
+.volhd{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:16px 0 8px;
+  font-size:12px;
+  line-height:16px;
+  color:var(--dim);
+}
+#idxSeg{flex:0 0 auto}
+#idxDD{
+  margin-left:auto;
+  font-size:12px;
+  line-height:16px;
+  color:var(--dim);
+  white-space:nowrap;
+}
+#idxChart{width:100%;height:200px;margin-top:8px}
+#volChart{width:100%;height:240px;margin-top:8px}
+.volpos{
+  margin-top:8px;
+  font-size:12px;
+  line-height:20px;
+  color:var(--dim);
+}
+.volpos b{font-weight:500;color:var(--text)}
+.volpos b.up{color:var(--up)}
+.volpos b.down{color:var(--down)}
+.srcnote,.chk{margin-top:8px;font-size:12px;line-height:20px;color:var(--dim)}
+#ovWarn{margin-top:8px}
+
+/* ══ 冠军策略页 ═══════════════════════════════════════════════════════════ */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:16px 0 8px;
+}
+.cards .card{padding:12px;margin:0}
+.cards .card .k{margin-bottom:2px}
+#chName{font-family:system-ui,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+#chDd.down{color:var(--down)}
+#chBuy{margin:0 0 8px}
+.warn{margin:0 0 8px}
+
+.leg{font-size:14px;font-weight:500;color:var(--text)}
+.rule{font-size:12px;line-height:16px;font-weight:400;color:var(--dim)}
+.twrap td.leg{font-size:14px;font-weight:500}
+.twrap td.leg .rule{margin-top:2px}
+.twrap table.daily td .rule{
+  font-size:13px;
+  line-height:20px;
+  color:var(--text);
+  font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums;
+}
+.twrap table.legs td{vertical-align:top}
+.twrap table.legs td:nth-child(4),
+.twrap table.legs td:nth-child(5),
+.twrap table.legs td:nth-child(6){text-align:right}
+
+/* ══ 数据源进度页 ═════════════════════════════════════════════════════════ */
+.progress .top{
+  display:flex;
+  align-items:baseline;
+  gap:24px;
+  flex-wrap:wrap;
+  margin:16px 0 8px;
+}
+.progress .big{
+  font-size:36px;
+  line-height:40px;
+  font-weight:600;
+  color:var(--text);
+  font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+.progress .big span{font-size:18px;font-weight:400;color:var(--dim)}
+#pct{font-size:14px;line-height:20px;color:var(--dim)}
+.bar{height:4px;background:var(--surface-alt);border-radius:999px;overflow:hidden;margin:8px 0 16px}
+.bar > i{display:block;height:100%;width:0;background:var(--accent)}
+.cur{margin:0 0 8px;padding:16px}
+.cur .lbl{font-size:12px;line-height:16px;color:var(--dim);margin-bottom:4px}
+.cur .num{font-size:18px;line-height:24px;font-weight:500;color:var(--text)}
+.cur .num small{font-size:12px;font-weight:400;color:var(--dim)}
+.cur .bar{margin:8px 0 0}
+.cur .det{font-size:12px;line-height:20px;color:var(--dim);margin-top:6px}
+.table-card{padding:0;overflow:hidden}
+.table-card table{border-collapse:collapse}
+.progress table{width:100%;table-layout:fixed}
+.progress td.i,.progress th:nth-child(1){
+  width:48px;
+  color:var(--dim);
+  font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+.progress td.st,.progress th:nth-child(3){width:88px}
+.progress td.det{font-size:12px;line-height:20px;color:var(--dim)}
+.progress .dot{display:none}
+.progress .done td.st,.progress .skip td.st{color:var(--dim)}
+.progress .running td.st{color:var(--accent)}
+.progress .fail td.st{color:var(--up)}
+.progress .empty{background:transparent;padding:32px 0}
+
+/* ══ 手机（唯一断点 680px）════════════════════════════════════════════════ */
+@media (max-width:680px){
+  html{scroll-padding-top:104px}
+  .sitebar{position:sticky;top:0}
+  .hdr{
+    display:block;
+    height:auto;
+    padding:0;
+    max-width:none;
+  }
+  .hdr h1{
+    font-size:17px;
+    line-height:24px;
+    padding:12px 16px 2px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .hdr nav{
+    display:flex;
+    padding:0 12px;
+    gap:0;
+  }
+  .hdr nav a{
+    flex:1 1 0;
+    min-height:40px;
+    padding:10px 2px;
+    border-radius:0;
+    font-size:13px;
+    color:var(--dim);
+  }
+  .hdr nav a:hover{background:none}
+  .hdr nav a.on{
+    background:none;
+    color:var(--text);
+    font-weight:500;
+    border-bottom:2px solid var(--accent);
+  }
+  .wrap{padding:16px 16px 48px}
+  .wrap > h1,h1.page{font-size:20px;line-height:28px}
+  .tdate{margin-left:6px;font-size:12px}
+  h2{margin-top:24px}
+  .card{padding:14px}
+
+  /* 每日页 */
+  .verdict{padding:14px}
+  .arow{grid-template-columns:40px minmax(0,1fr);gap:10px;padding:12px 14px}
+  .tt th:nth-child(1){width:44%}
+  .tt th:nth-child(2){width:30%}
+  .tt th:nth-child(3){width:26%}
+  th,td{padding:7px 8px}
+
+  /* 走势页 */
+  .volhd{display:block}
+  #idxSeg{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    width:100%;
+    margin:8px 0;
+  }
+  #idxSeg button{min-width:0;padding:6px 2px;overflow:hidden;text-overflow:ellipsis}
+  #idxDD{display:block;margin:4px 0 0;white-space:normal}
+  .volhd .tgl{margin-top:8px}
+
+  /* 冠军页 */
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #chName{font-size:18px;overflow-wrap:anywhere}
+  body.champion .twrap{overflow:visible}
+  body.champion .twrap table{display:block;table-layout:auto;min-width:0}
+  body.champion .twrap thead{display:none}
+  body.champion .twrap tbody{display:block}
+  body.champion .twrap tr{
+    display:block;
+    padding:12px 16px;
+    border-bottom:1px solid var(--border);
+  }
+  body.champion .twrap tr:last-child{border-bottom:0}
+  body.champion .twrap td{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    padding:3px 0;
+    border:0;
+    text-align:right;
+    font-size:13px;
+    line-height:20px;
+  }
+  body.champion .twrap td::before{
+    content:"";
+    flex:0 0 auto;
+    color:var(--dim);
+    font-size:12px;
+    text-align:left;
+  }
+  body.champion .twrap table.legs td:nth-child(1)::before{content:"腿 / 规则"}
+  body.champion .twrap table.legs td:nth-child(2)::before{content:"标的"}
+  body.champion .twrap table.legs td:nth-child(3)::before{content:"最新信号"}
+  body.champion .twrap table.legs td:nth-child(4)::before{content:"当前持仓"}
+  body.champion .twrap table.legs td:nth-child(5)::before{content:"权重"}
+  body.champion .twrap table.legs td:nth-child(6)::before{content:"目标"}
+  body.champion .twrap table.legs td:nth-child(7)::before{content:"买入点 / 动作"}
+  body.champion .twrap table.daily td:nth-child(1)::before{content:"日期"}
+  body.champion .twrap table.daily td:nth-child(2)::before{content:"① 趋势"}
+  body.champion .twrap table.daily td:nth-child(3)::before{content:"② 恐慌"}
+  body.champion .twrap table.daily td:nth-child(4)::before{content:"③ 日历"}
+  body.champion .twrap table.daily td:nth-child(5)::before{content:"④ 黄金"}
+  body.champion .twrap table.daily td:nth-child(6)::before{content:"合计目标"}
+  body.champion .twrap td:first-child{
+    display:block;
+    text-align:left;
+    padding-bottom:6px;
+  }
+  body.champion .twrap td:first-child::before{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
