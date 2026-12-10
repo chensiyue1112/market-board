@@ -4,17 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>市场状态判断系统 · 走势</title>
-<link rel="stylesheet" href="assets/ui.css?v=85030b24">
+<link rel="stylesheet" href="assets/ui.css?v=388c59ca">
 <!-- ★ 2026-09-30 手机适配层（小米/HyperOS 观感 ＋ 小米浏览器已知坑）：见 assets/mobile.css 头部说明。
      ⚠ 必须排在 ui.css **之后**（同特异性下后者胜）；桌面规则一律在媒体查询里，不受影响。 -->
-<link rel="stylesheet" href="assets/mobile.css?v=3631dd02">
-<link rel="stylesheet" href="assets/topbar.css?v=7ba4346d">
-<link rel="stylesheet" href="assets/theme.css?v=2f8ce5b8">
-<style>
-/* 2026-11-14 内容互换：上证指数 / 创业板 / 两市成交 三块 KPI 已移到「每日页」的趋势研判，
-   这里只保留图表。DOM 保留是因为 comp-overview.js 仍会往这些 id 写值 —— 删元素会抛错。 */
-body.daily .ov{display:none}
-</style>
+<link rel="stylesheet" href="assets/mobile.css?v=290d0eea">
+<link rel="stylesheet" href="assets/topbar.css?v=388c59ca">
+<link rel="stylesheet" href="assets/theme.css?v=10dfd64d">
+<!-- 2026-11-14 内容互换：上证指数 / 创业板 / 两市成交 三块 KPI 已移到「每日页」的趋势研判，
+     这里只保留图表。DOM 保留是因为 comp-overview.js 仍会往这些 id 写值 —— 删元素会抛错。
+     （隐藏规则 body.daily .ov{display:none} 在 assets/theme.css 里。） -->
 
 </head>
 <body class="daily">
@@ -41,22 +39,26 @@ body.daily .ov{display:none}
 
   
 
-  <!-- 1 今日速览（大盘速览组件） -->
+  <!-- 1 页面总览（内容已隐藏，仅留 DOM 供 JS 写值）
+       2026-11-14 KPI 已移到每日页：#ov、#ovDate、#ovStale 三者都处隐藏态，
+       外层白卡只剩一个标题会显空，2026-12-10  redesign 时去掉卡片与标题，
+       三个元素以裸 DOM 保留在原位（id 不变，JS 仍可写值；数据过期时 #ovStale 会自行显形为一条警告）。 -->
+  <span class="ph" id="ovDate"></span>
+  <div class="warnbox" id="ovStale" style="display:none"></div>
+  <div class="ov" id="ov">
+    <div class="blk"><span class="nm" id="i0-nm"></span><span class="big" id="i0-chg"></span><span class="sub" id="i0-pt"></span></div>
+    <div class="blk"><span class="nm" id="i1-nm"></span><span class="big" id="i1-chg"></span><span class="sub" id="i1-pt"></span></div>
+    <div class="blk volblk"><span class="nm">两市成交</span><span class="big" id="tv"></span><span class="sub" id="tv-chg"></span><span class="vlab" id="tv-lab"></span></div>
+  </div>
+
+  <!-- 2 指数走势 -->
+  <!-- ★★★ 2026-10-12（用户：「**每日页的上证指数和深证指数的图换一种显示，用一幅图，
+       上面是一排按钮，分别是上证，深证，科创50，创业板**」）——
+    原来那两条微型走势（`#i0-spark` / `#i1-spark`）撤掉，换成**一张可切换指数的图**。
+    ⚠ 按钮**不写死在这里** —— 由 `preview.js` 的 `idx_pick` 生成；
+      写死的按钮表和导出侧必然漂移（本项目栽过"同一件事两处实现"）。 -->
   <div class="card">
-    <h2>指数与量能 <span class="ph" id="ovDate"></span></h2>
-    <!-- 旧数据不许伪装成今天：最新交易日没取到时，这里明写"下面是哪天的数" -->
-    <div class="warnbox" id="ovStale" style="display:none"></div>
-    <div class="ov" id="ov">
-      <div class="blk"><span class="nm" id="i0-nm"></span><span class="big" id="i0-chg"></span><span class="sub" id="i0-pt"></span></div>
-      <div class="blk"><span class="nm" id="i1-nm"></span><span class="big" id="i1-chg"></span><span class="sub" id="i1-pt"></span></div>
-      <div class="blk volblk"><span class="nm">两市成交</span><span class="big" id="tv"></span><span class="sub" id="tv-chg"></span><span class="vlab" id="tv-lab"></span></div>
-    </div>
-    <!-- ★★★ 2026-10-12（用户：「**每日页的上证指数和深证指数的图换一种显示，用一幅图，
-         上面是一排按钮，分别是上证，深证，科创50，创业板**」）——
-      原来那两条微型走势（`#i0-spark` / `#i1-spark`）撤掉，换成**一张可切换指数的图**。
-      ⚠ 按钮**不写死在这里** —— 由 `preview.js` 的 `idx_pick` 生成；
-        写死的按钮表和导出侧必然漂移（本项目栽过"同一件事两处实现"）。 -->
-    <div class="volhd">指数走势
+    <div class="volhd"><span class="volhd-t">指数走势</span>
       <span class="seg" id="idxSeg"></span>
       <!-- ★ 2026-10-20（用户：「每日页的四个指数在对应区间标注最大回撤」）——
            当前指数 × 当前区间内的最大回撤，文字写在按钮行右边（`draw()` 里更新）。
@@ -65,7 +67,11 @@ body.daily .ov{display:none}
     </div>
     <div id="idxChart"></div>
     <div class="warnbox" id="ovWarn"></div>
-    <div class="volhd">量能 · 近 N 个交易日
+  </div>
+
+  <!-- 3 量能 -->
+  <div class="card">
+    <div class="volhd"><span class="volhd-t">量能 · 近 N 个交易日</span>
       <span class="seg" id="volSeg">
         <button id="vg-30" data-vol="30" data-n="30" class="on">30日</button><button id="vg-60" data-vol="60" data-n="60">60日</button><button id="vg-180" data-vol="180" data-n="180">180日</button><button id="vg-360" data-vol="360" data-n="360">360日</button><button id="vg-720" data-vol="720" data-n="720">720日</button>
       </span>

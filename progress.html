@@ -4,41 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>数据源进度</title>
-<link rel="stylesheet" href="assets/theme.css?v=2f8ce5b8">
-<style>
-  /* 进度页：只读、无交互；沿用全站 token，不再单独维护一套深色配色。 */
-  body{background:var(--bg);color:var(--text)}
-  .wrap{max-width:1024px;margin:0 auto;padding:20px 16px 48px}
-  h1{font-size:20px;line-height:28px;font-weight:500;margin:0 0 4px;color:var(--text)}
-  .sub{color:var(--dim);font-size:14px;line-height:20px}
-  #pct{font-size:14px !important;color:var(--dim)}
-  .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:16px 0 8px}
-  .big{font-size:36px;line-height:40px;font-weight:600;font-variant-numeric:tabular-nums;
-       font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-  .big span{font-size:18px;color:var(--dim);font-weight:400}
-  .bar{height:4px;background:var(--surface-alt);border-radius:999px;overflow:hidden;margin:8px 0 16px}
-  .bar>i{display:block;height:100%;background:var(--accent);width:0}
-  .cur{background:var(--surface);border-radius:var(--radius);padding:16px;margin:0 0 8px}
-  .cur .lbl{font-size:12px;color:var(--dim);margin-bottom:4px}
-  .cur .num{font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
-  .cur .num small{font-size:12px;color:var(--dim);font-weight:400}
-  .cur .bar{margin:8px 0 0}
-  .cur .det{font-size:12px;color:var(--dim);margin-top:6px;font-variant-numeric:tabular-nums}
-  table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;
-        background:var(--surface);border-radius:var(--radius);overflow:hidden}
-  th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);font-size:13px;line-height:20px}
-  th{color:var(--dim);font-weight:400;font-size:12px}
-  tr:last-child td{border-bottom:0}
-  td.i,th:nth-child(1){width:48px;color:var(--dim);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-  td.st,th:nth-child(3){width:88px}
-  .dot{display:none}
-  .done td.st{color:var(--dim)}
-  .running td.st{color:var(--accent)}
-  .fail td.st{color:var(--up)}
-  .skip td.st{color:var(--dim)}
-  td.det{color:var(--dim);font-size:12px}
-  .empty{color:var(--dim);padding:32px 0;text-align:center;background:var(--surface)}
-</style>
+<link rel="stylesheet" href="assets/theme.css?v=10dfd64d">
+<!-- 进度页样式已并入 assets/theme.css（只读、无交互；沿用全站 token，不再单独维护一套深色配色）。 -->
 </head>
 <body>
 <header class="sitebar">
